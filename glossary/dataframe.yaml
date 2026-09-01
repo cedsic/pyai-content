@@ -1,0 +1,30 @@
+name: DataFrame
+slug: dataframe
+headline: A two-dimensional, labeled data structure with rows and columns, most commonly used via the pandas library.
+description: |
+  A **DataFrame** 📊 is the core data structure in **pandas**, Python's most widely used data manipulation library. Think of it like a spreadsheet or SQL table in code — rows represent records, columns represent fields, and each column can hold a different data type.
+
+  ---
+
+  ### 🔧 Basic Usage
+
+```python
+  import pandas as pd
+
+  data = {"name": ["Alice", "Bob"], "score": [85, 92]}
+  df = pd.DataFrame(data)
+
+  df["score"].mean()      # Column stats
+  df[df["score"] > 90]    # Filtering rows
+  df.groupby("name").sum()  # Aggregation
+```
+
+  | Feature                | Description                                      |
+  |--------------------------|---------------------------------------------------|
+  | **Labeled axes**          | Rows (index) and columns both have labels          |
+  | **Heterogeneous columns** | Each column can be a different dtype                |
+  | **Vectorized operations** | Fast, loop-free computation across columns          |
+  | **Missing data handling** | Built-in support via `NaN` and `.dropna()`/`.fillna()` |
+  | **I/O support**           | Read/write CSV, Excel, SQL, JSON, Parquet, etc.     |
+
+  DataFrames are foundational in the **ML/AI workflow** — used for loading, cleaning, and exploring data before feeding it into models built with scikit-learn, PyTorch, or TensorFlow.
