@@ -1,0 +1,37 @@
+name: Python Decorators
+slug: python-decorators
+headline: A function that wraps another function to extend or modify its behavior without changing its source code.
+description: |
+  **Decorators** 🎀 are one of Python's most powerful features for writing clean, reusable code. A decorator is simply a function that takes another function as input, wraps it with extra behavior, and returns the wrapped version — all using the `@decorator_name` syntax placed above a function definition.
+
+  They're everywhere in real-world Python: `@app.route()` in Flask, `@staticmethod` and `@property` in classes, `@pytest.fixture` in testing, and `@lru_cache` for memoization.
+
+  ---
+
+  ### 🧩 How They Work
+
+```python
+  def my_decorator(func):
+      def wrapper(*args, **kwargs):
+          print("Before the function runs")
+          result = func(*args, **kwargs)
+          print("After the function runs")
+          return result
+      return wrapper
+
+  @my_decorator
+  def greet(name):
+      print(f"Hello, {name}!")
+
+  greet("World")
+```
+
+  | Use Case              | Example                          |
+  |------------------------|-----------------------------------|
+  | **Logging**            | Log every call to a function      |
+  | **Timing**              | Measure execution time            |
+  | **Access control**      | Check permissions before running  |
+  | **Caching**             | `functools.lru_cache`             |
+  | **Validation**          | Check input types or ranges       |
+
+  Decorators embody the **DRY (Don't Repeat Yourself)** principle — write the cross-cutting logic once, apply it anywhere with a single line.
